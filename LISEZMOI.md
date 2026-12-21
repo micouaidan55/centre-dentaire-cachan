@@ -17,7 +17,6 @@ La page et le chatbot se mettent à jour tout seuls.
 - [ ] Rôle de chaque praticien (repris de la présentation Doctolib)
 - [ ] Accord du centre et des praticiens pour publier leurs noms et photos
 - [ ] Faire relire les fiches du guide des soins par un praticien
-- [ ] Heures du dimanche (affiché pour l'instant : « Sur rendez-vous »)
 - [ ] Mentions légales (éditeur, RPPS, Ordre, hébergeur)
 
 ## Photos à déposer dans `images/`
