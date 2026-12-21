@@ -261,3 +261,24 @@ img { display: block; max-width: 100%; }
 .mentions h2 { font-size: 1.8rem; margin-bottom: 1rem; }
 .mentions h3 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
 .mentions p { font-size: .98rem; }
+
+.statut.sur-rdv::before { background: var(--tournesol-fonce); }
+.encart { background: #fff; border-left: 4px solid var(--tournesol); padding: .8rem 1rem; border-radius: 0 10px 10px 0; }
+.soin__fiches { font-size: .95rem; }
+
+/* Guide des soins */
+.guide__outils { display: flex; flex-direction: column; gap: .4rem; max-width: 460px; margin-bottom: 2rem; }
+.guide__outils label { font-weight: 700; }
+.guide__outils input { font: inherit; padding: .75rem 1rem; border: 1.5px solid var(--sauge-fonce); border-radius: 999px; background: #fff; }
+.guide__outils input:focus { outline: 3px solid var(--tournesol-fonce); outline-offset: 2px; }
+.guide { columns: 2 340px; column-gap: 3rem; }
+.guide__groupe { break-inside: avoid; margin-bottom: 2rem; }
+.guide__groupe h3 { font-size: 1.15rem; padding-bottom: .6rem; border-bottom: 2px solid var(--encre); }
+.fiche { border-bottom: 1px solid var(--ligne); background: transparent; }
+.fiche summary { cursor: pointer; padding: .85rem 0; font-weight: 700; font-size: 1.05rem; }
+.fiche[open] summary { color: var(--encre); }
+.fiche dl { margin: 0 0 1.2rem; display: grid; gap: .3rem; }
+.fiche dt { font-family: var(--titre); font-weight: 700; margin-top: .5rem; }
+.fiche dd { margin: 0; max-width: 62ch; }
+.fiche:target summary, .fiche[open] { scroll-margin-top: 100px; }
+.guide__vide { color: var(--encre-doux); }

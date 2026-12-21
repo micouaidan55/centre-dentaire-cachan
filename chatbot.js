@@ -29,7 +29,7 @@
     { mots: ["urgence", "urgent", "tres mal", "trop mal", "douleur", "abces", "gonfle", "gonflement", "joue", "cassee", "casse", "tombee", "fievre", "choc"],
       rep: () => `<p><strong>Pour une urgence dentaire, venez sans rendez-vous</strong> ${echappe(C.sansRdv)}.</p>
         <p>${window.statutCentre ? echappe(window.statutCentre().texte) + "." : ""}</p>
-        <p>Le soir, le dimanche ou un jour férié, ou si vous avez de la fièvre avec un gonflement important, composez le <a href="tel:15">15</a>.</p>${btnTel}` },
+        <p>${echappe(C.dimanche)} Le soir, le samedi ou un jour férié, ou si vous avez de la fièvre avec un gonflement important, composez le <a href="tel:15">15</a>.</p>${btnTel}` },
     { mots: ["bonjour", "salut", "bonsoir", "hello", "coucou"],
       rep: () => `<p>Bonjour ! Je peux vous renseigner sur les soins, les tarifs, les horaires, l'accès au centre ou la prise de rendez-vous. Que voulez-vous savoir ?</p>` },
     { mots: ["merci", "parfait", "super", "top", "genial"],
@@ -38,9 +38,9 @@
       rep: () => {
         const lignes = [1, 2, 3, 4, 5, 6, 0].map((j) => {
           const pl = C.horaires[j] || [];
-          return `${JOURS[j][0].toUpperCase() + JOURS[j].slice(1)} : ${pl.length ? pl.map(fmt).join(", ") : "fermé"}`;
+          return `${JOURS[j][0].toUpperCase() + JOURS[j].slice(1)} : ${pl.length ? pl.map(fmt).join(", ") : ((C.horairesNote && C.horairesNote[j]) || "fermé").toLowerCase()}`;
         }).join("<br>");
-        return `<p><strong>${echappe(window.statutCentre().texte)}.</strong></p><p>${lignes}</p><p>Consultations sans rendez-vous ${echappe(C.sansRdv)}.</p>`;
+        return `<p><strong>${echappe(window.statutCentre().texte)}.</strong></p><p>${lignes}</p><p>Consultations sans rendez-vous ${echappe(C.sansRdv)}. ${echappe(C.dimanche)}</p>`;
       } },
     { mots: ["adresse", "ou etes", "ou se trouve", "situe", "trouver", "venir", "acces", "acceder", "rer", "bus", "metro", "parking", "garer", "voiture", "itineraire", "plan", "carte", "fauteuil", "handicap", "pmr"],
       rep: () => `<p>Le centre est au <strong>${echappe(C.adresse)}</strong>.</p>
@@ -81,7 +81,13 @@
     const veutRdv = faq === C.faq[0];
     // 4. Soins
     const [soin, ss] = meilleur(q, C.soins);
-    if (soin && !(veutRdv || sf > ss)) return `<p><strong>${echappe(soin.nom)}</strong></p><p>${echappe(soin.detail)}</p>${btnRdv}`;
+    // 4 bis. Explication d'un soin (guide) : « c'est quoi une couronne ? », « comment se passe une dévitalisation ? »
+    const explicatif = contient(q, ["c est quoi", "qu est ce", "quest ce", "definition", "explique", "expliquer", "explication", "comment se passe", "consiste", "deroule", "deroulement", "fait mal", "douloureux", "combien de temps", "duree", "apres", "c est grave", "ca sert"]);
+    const [fiche, gs] = C.guide ? meilleur(q, C.guide) : [null, 0];
+    if (fiche && !veutRdv && (explicatif || gs > Math.max(ss, sf))) {
+      return `<p><strong>${echappe(fiche.terme)}</strong></p><p>${echappe(fiche.quoi)}</p><p><strong>Comment ça se passe :</strong> ${echappe(fiche.deroulement)}</p><p><strong>Remboursement :</strong> ${echappe(fiche.remboursement)}</p><p><a href="#fiche-${fiche.id}">Lire la fiche complète</a></p>`;
+    }
+    if (soin && !(veutRdv || (sf && sf >= ss))) return `<p><strong>${echappe(soin.nom)}</strong></p><p>${echappe(soin.detail)}</p>${btnRdv}`;
     if (faq) return `<p>${echappe(faq.r)}</p>${veutRdv ? btnRdv : ""}`;
 
     // 5. Autres intentions
@@ -89,7 +95,7 @@
 
     // 6. Questions sur un soin non proposé ou hors sujet
     return `<p>Je n'ai pas la réponse à cette question. L'accueil du centre pourra vous renseigner.</p>
-      <p>Je peux aussi vous parler des soins, des tarifs, des horaires ou de l'accès.</p>${btnTel}`;
+      <p>Je peux aussi vous parler des soins, des tarifs, des horaires ou de l'accès, ou vous expliquer un soin (couronne, pulpectomie, implant…).</p>${btnTel}`;
   }
 
   function ajoute(html, qui) {
@@ -110,7 +116,7 @@
     setTimeout(() => { ecrit.classList.remove("msg--ecrit"); ecrit.innerHTML = repondre(texte); fil.scrollTop = fil.scrollHeight; }, 450);
   }
 
-  const suggestions = ["Êtes-vous ouverts ?", "J'ai une urgence", "Sans rendez-vous ?", "Prix d'un détartrage", "Gouttières Invisalign", "Prenez-vous la carte Vitale ?", "Comment venir ?", "Prendre rendez-vous"];
+  const suggestions = ["Êtes-vous ouverts ?", "J'ai une urgence", "Sans rendez-vous ?", "Prix d'un détartrage", "Gouttières Invisalign", "C'est quoi une couronne ?", "Acceptez-vous la CMU et l'AME ?", "Comment venir ?", "Prendre rendez-vous"];
   puces.innerHTML = suggestions.map((s) => `<button type="button">${s}</button>`).join("");
   puces.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") demande(e.target.textContent); });
 

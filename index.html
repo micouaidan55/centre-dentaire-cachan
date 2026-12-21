@@ -24,6 +24,7 @@
         <ul class="menu" id="menu">
           <li><a href="#soins">Soins</a></li>
           <li><a href="#equipe">Équipe</a></li>
+          <li><a href="#guide">Guide des soins</a></li>
           <li><a href="#tarifs">Tarifs</a></li>
           <li><a href="#infos">Infos pratiques</a></li>
         </ul>
@@ -46,7 +47,8 @@
         <ul class="atouts">
           <li><strong>Tiers payant</strong> sur la part Sécurité sociale</li>
           <li><strong>Sans rendez-vous</strong> du lundi au vendredi</li>
-          <li><strong>Parking gratuit</strong> et entrée de plain-pied</li>
+          <li><strong>Accès PMR</strong> et parking gratuit</li>
+          <li><strong>C2S (ex-CMU) et AME</strong> acceptées</li>
         </ul>
       </div>
       <div class="accueil__photos">
@@ -62,6 +64,20 @@
         <p>Touchez un soin pour savoir comment il se déroule.</p>
       </div>
       <div class="soins" id="liste-soins"></div>
+    </section>
+
+    <!-- Guide des soins -->
+    <section class="bloc bloc--clair" id="guide" aria-labelledby="t-guide">
+      <div class="bloc__tete">
+        <h2 id="t-guide">Comprendre les soins</h2>
+        <p>Qu'est-ce qu'une couronne, une pulpectomie, un implant ? Chaque fiche explique le soin, son déroulement, les suites et le remboursement. Elles ne remplacent pas l'avis de votre dentiste.</p>
+      </div>
+      <div class="guide__outils">
+        <label for="guide-recherche">Chercher un soin</label>
+        <input id="guide-recherche" type="search" placeholder="Ex. : couronne, dévitalisation, gouttières" autocomplete="off">
+      </div>
+      <div class="guide" id="liste-guide"></div>
+      <p class="guide__vide" id="guide-vide" hidden>Aucune fiche ne correspond. Essayez un autre mot, ou posez la question à l'assistant.</p>
     </section>
 
     <!-- Le cabinet en images -->
@@ -111,8 +127,9 @@
           <h3>Contact</h3>
           <p><a class="lien js-tel" href="#"></a><br><a class="lien js-mail" href="#"></a></p>
 
-          <h3>Paiement</h3>
+          <h3>Paiement et remboursement</h3>
           <p id="paiement"></p>
+          <p class="encart" id="accueil-tous"></p>
         </div>
         <div class="infos__col">
           <div class="carte" id="carte" role="region" aria-label="Carte du centre"></div>
@@ -135,7 +152,7 @@
   <footer class="pied">
     <div class="pied__in">
       <p><strong>Centre Dentaire Cachan</strong><br><span id="pied-adresse"></span></p>
-      <p>Urgence la nuit, le dimanche ou un jour férié : composez le <a href="tel:15">15</a>.</p>
+      <p>Dimanche : ouvert sur rendez-vous. Urgence le soir, le samedi ou un jour férié : composez le <a href="tel:15">15</a>.</p>
       <p class="pied__petit">Site d'information. Il ne remplace pas une consultation. <a href="#" id="mentions">Mentions légales</a></p>
     </div>
   </footer>
@@ -185,6 +202,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="donnees.js"></script>
+  <script src="guide-soins.js"></script>
   <script src="site.js"></script>
   <script src="chatbot.js"></script>
 </body>

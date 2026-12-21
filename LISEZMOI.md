@@ -3,6 +3,7 @@
 Site d'une page, sans serveur : `index.html`, `styles.css`, `site.js`, `chatbot.js`, `donnees.js`.
 
 ## Modifier le contenu
+Les fiches de la rubrique « Comprendre les soins » sont dans **`guide-soins.js`** (une fiche par soin : de quoi il s'agit, déroulement, après le soin, remboursement).
 Tout est dans **`donnees.js`** : adresse, téléphone, lien Doctolib, horaires, équipe, soins, tarifs, questions fréquentes.
 La page et le chatbot se mettent à jour tout seuls.
 
@@ -15,6 +16,8 @@ La page et le chatbot se mettent à jour tout seuls.
 - [ ] Tarifs : valeurs provisoires, à remplacer entièrement par la grille du centre
 - [ ] Rôle de chaque praticien (repris de la présentation Doctolib)
 - [ ] Accord du centre et des praticiens pour publier leurs noms et photos
+- [ ] Faire relire les fiches du guide des soins par un praticien
+- [ ] Heures du dimanche (affiché pour l'instant : « Sur rendez-vous »)
 - [ ] Mentions légales (éditeur, RPPS, Ordre, hébergeur)
 
 ## Photos à déposer dans `images/`

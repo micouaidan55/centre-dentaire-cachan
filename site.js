@@ -21,6 +21,7 @@
     <details class="soin${s.id === "urgences" ? " soin--urgence" : ""}" id="soin-${s.id}">
       <summary><h3>${echappe(s.nom)}</h3><p>${echappe(s.resume)}</p></summary>
       <div class="soin__detail"><p>${echappe(s.detail)}</p>
+        ${(s.fiches || []).length && C.guide ? `<p class="soin__fiches">En savoir plus : ${s.fiches.map((f) => C.guide.find((g) => g.id === f)).filter(Boolean).map((g) => `<a class="lien" href="#fiche-${g.id}">${echappe(g.terme)}</a>`).join(", ")}</p>` : ""}
         <a class="lien" href="${C.doctolib}" target="_blank" rel="noopener">Prendre rendez-vous pour ce soin</a></div>
     </details>`).join("");
 
@@ -53,7 +54,7 @@
   const aujourd = maintenant.getDay();
   $("#horaires tbody").innerHTML = ordre.map((j) => {
     const pl = C.horaires[j] || [];
-    return `<tr class="${j === aujourd ? "aujourdhui" : ""}"><th scope="row">${JOURS[j]}</th><td>${pl.length ? pl.map(fmt).join(", ") : "Fermé"}</td></tr>`;
+    return `<tr class="${j === aujourd ? "aujourdhui" : ""}"><th scope="row">${JOURS[j]}</th><td>${pl.length ? pl.map(fmt).join(", ") : (C.horairesNote && C.horairesNote[j]) || "Fermé"}</td></tr>`;
   }).join("");
 
   function statut(d) {
@@ -64,6 +65,8 @@
       if (min >= enMin(deb) && min < enMin(fin)) return { ouvert: true, texte: `Ouvert maintenant, jusqu'à ${fmt(fin)}` };
       if (min < enMin(deb)) return { ouvert: false, texte: `Fermé, ouvre aujourd'hui à ${fmt(deb)}` };
     }
+    const note = C.horairesNote && C.horairesNote[d.getDay()];
+    if (note && !(C.horaires[d.getDay()] || []).length) return { ouvert: false, rdv: true, texte: `Aujourd'hui : ouvert ${note.toLowerCase()}` };
     for (let i = 1; i <= 7; i++) {
       const j = (d.getDay() + i) % 7;
       const pl = C.horaires[j] || [];
@@ -75,7 +78,43 @@
   const st = statut(maintenant);
   const el = $("#statut");
   el.textContent = st.texte;
-  el.classList.add(st.ouvert ? "ouvert" : "ferme");
+  el.classList.add(st.ouvert ? "ouvert" : st.rdv ? "sur-rdv" : "ferme");
+  $("#accueil-tous").textContent = C.accueilTous;
+
+  // Guide des soins : fiches groupées par catégorie + recherche
+  const normalise = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (C.guide) {
+    const cats = [...new Set(C.guide.map((g) => g.categorie))];
+    $("#liste-guide").innerHTML = cats.map((c) => `
+      <div class="guide__groupe"><h3>${echappe(c)}</h3>
+        ${C.guide.filter((g) => g.categorie === c).map((g) => `
+        <details class="fiche" id="fiche-${g.id}" data-texte="${echappe(normalise([g.terme, ...g.mots, g.quoi].join(" ")))}">
+          <summary>${echappe(g.terme)}</summary>
+          <dl>
+            <dt>De quoi s'agit-il ?</dt><dd>${echappe(g.quoi)}</dd>
+            <dt>Comment ça se passe</dt><dd>${echappe(g.deroulement)}</dd>
+            <dt>Après le soin</dt><dd>${echappe(g.apres)}</dd>
+            <dt>Remboursement</dt><dd>${echappe(g.remboursement)}</dd>
+          </dl>
+        </details>`).join("")}
+      </div>`).join("");
+    $("#guide-recherche").addEventListener("input", (e) => {
+      const q = normalise(e.target.value.trim());
+      let total = 0;
+      $$(".guide__groupe").forEach((grp) => {
+        let n = 0;
+        $$(".fiche", grp).forEach((f) => { const ok = !q || f.dataset.texte.includes(q); f.hidden = !ok; f.open = false; if (ok) n++; });
+        grp.hidden = n === 0; total += n;
+      });
+      // Ouvre la fiche dont le titre correspond le mieux
+      if (q) { const vis = $$(".fiche").filter((f) => !f.hidden); const best = vis.find((f) => normalise(f.querySelector("summary").textContent).includes(q)) || vis[0]; if (best) best.open = true; }
+      $("#guide-vide").hidden = total > 0;
+    });
+    // Un lien vers une fiche l'ouvre
+    const ouvreFiche = () => { const f = location.hash.startsWith("#fiche-") && document.getElementById(location.hash.slice(1)); if (f) { f.hidden = false; f.parentElement.hidden = false; f.open = true; } };
+    window.addEventListener("hashchange", ouvreFiche);
+    ouvreFiche();
+  }
 
   // Carte (OpenStreetMap via Leaflet, sans clé). Repli si hors ligne.
   const carte = $("#carte");
