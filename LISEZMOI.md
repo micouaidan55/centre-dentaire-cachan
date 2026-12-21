@@ -38,3 +38,12 @@ puis ouvrir http://localhost:8590
 
 ## Mettre en ligne
 Hébergement statique gratuit possible : Netlify, Vercel, GitHub Pages ou Render (Static Site).
+
+## Langues
+
+Le site existe en français, anglais, espagnol, portugais, ukrainien et arabe (de droite à gauche).
+- Sélecteur en haut de page ; lien direct possible : `?lang=en`, `?lang=es`, `?lang=pt`, `?lang=uk`, `?lang=ar`.
+- Textes de l'interface et du chatbot : `lang/fr.js` (référence) et `lang/xx.js` pour chaque langue.
+- Contenus traduits (soins, tarifs, FAQ, fiches du guide) : partie `contenu` de chaque `lang/xx.js`.
+- **Quand un texte change en français (donnees.js, guide-soins.js, lang/fr.js), il faut aussi le changer dans les 5 autres fichiers** (en particulier les vrais tarifs).
+- Traductions faites par IA : à faire relire par une personne qui parle la langue, surtout les fiches médicales.

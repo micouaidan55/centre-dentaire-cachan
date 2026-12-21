@@ -21,15 +21,15 @@
     <details class="soin${s.id === "urgences" ? " soin--urgence" : ""}" id="soin-${s.id}">
       <summary><h3>${echappe(s.nom)}</h3><p>${echappe(s.resume)}</p></summary>
       <div class="soin__detail"><p>${echappe(s.detail)}</p>
-        ${(s.fiches || []).length && C.guide ? `<p class="soin__fiches">En savoir plus : ${s.fiches.map((f) => C.guide.find((g) => g.id === f)).filter(Boolean).map((g) => `<a class="lien" href="#fiche-${g.id}">${echappe(g.terme)}</a>`).join(", ")}</p>` : ""}
-        <a class="lien" href="${C.doctolib}" target="_blank" rel="noopener">Prendre rendez-vous pour ce soin</a></div>
+        ${(s.fiches || []).length && C.guide ? `<p class="soin__fiches">${echappe(T("enSavoirPlus"))} ${s.fiches.map((f) => C.guide.find((g) => g.id === f)).filter(Boolean).map((g) => `<a class="lien" href="#fiche-${g.id}">${echappe(g.terme)}</a>`).join(", ")}</p>` : ""}
+        <a class="lien" href="${C.doctolib}" target="_blank" rel="noopener">${echappe(T("rdvSoin"))}</a></div>
     </details>`).join("");
 
   // Équipe (photo si présente, sinon initiales)
   $("#liste-equipe").innerHTML = C.equipe.map((m) => {
     const init = m.nom.replace(/^Dr\.?\s*/, "").split(" ").map((x) => x[0]).join("").slice(0, 2);
     return `<li class="membre">
-      <div class="membre__photo"><img src="${m.photo}" alt="Portrait de ${echappe(m.nom)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'membre__initiales',textContent:'${init}'}))"></div>
+      <div class="membre__photo"><img src="${m.photo}" alt="${echappe(T("portraitDe", { nom: m.nom }))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'membre__initiales',textContent:'${init}'}))"></div>
       <h3>${echappe(m.nom)}</h3>
       <p class="membre__role">${echappe(m.role)}</p>
       <p>${echappe(m.detail)}</p>
@@ -47,14 +47,14 @@
   $("#liste-faq").innerHTML = C.faq.map((f) => `<details><summary>${echappe(f.q)}</summary><p>${echappe(f.r)}</p></details>`).join("");
 
   // Horaires + statut « ouvert maintenant »
-  const JOURS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+  const JOURS = T("jours");
   const ordre = [1, 2, 3, 4, 5, 6, 0];
-  const fmt = (p) => p.replace(/(^|-)0(\d)/g, "$1$2").replace("-", " – ").replace(/:/g, " h ").replace(/ h 00/g, " h");
+  const fmt = window.fmtHeure;
   const maintenant = new Date();
   const aujourd = maintenant.getDay();
   $("#horaires tbody").innerHTML = ordre.map((j) => {
     const pl = C.horaires[j] || [];
-    return `<tr class="${j === aujourd ? "aujourdhui" : ""}"><th scope="row">${JOURS[j]}</th><td>${pl.length ? pl.map(fmt).join(", ") : (C.horairesNote && C.horairesNote[j]) || "Fermé"}</td></tr>`;
+    return `<tr class="${j === aujourd ? "aujourdhui" : ""}"><th scope="row">${JOURS[j]}${j === aujourd ? ` <span class="aujourdhui__marque">${echappe(T("aujourdhui"))}</span>` : ""}</th><td>${pl.length ? pl.map(fmt).join(", ") : echappe((C.horairesNote && C.horairesNote[j]) || T("ferme"))}</td></tr>`;
   }).join("");
 
   function statut(d) {
@@ -62,17 +62,17 @@
     const enMin = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
     for (const p of C.horaires[d.getDay()] || []) {
       const [deb, fin] = p.split("-");
-      if (min >= enMin(deb) && min < enMin(fin)) return { ouvert: true, texte: `Ouvert maintenant, jusqu'à ${fmt(fin)}` };
-      if (min < enMin(deb)) return { ouvert: false, texte: `Fermé, ouvre aujourd'hui à ${fmt(deb)}` };
+      if (min >= enMin(deb) && min < enMin(fin)) return { ouvert: true, texte: T("ouvertJusqua", { h: fmt(fin) }) };
+      if (min < enMin(deb)) return { ouvert: false, texte: T("fermeOuvreAujourdhui", { h: fmt(deb) }) };
     }
     const note = C.horairesNote && C.horairesNote[d.getDay()];
-    if (note && !(C.horaires[d.getDay()] || []).length) return { ouvert: false, rdv: true, texte: `Aujourd'hui : ouvert ${note.toLowerCase()}` };
+    if (note && !(C.horaires[d.getDay()] || []).length) return { ouvert: false, rdv: true, texte: T("aujourdhuiNote", { note: note.toLowerCase() }) };
     for (let i = 1; i <= 7; i++) {
       const j = (d.getDay() + i) % 7;
       const pl = C.horaires[j] || [];
-      if (pl.length) return { ouvert: false, texte: `Fermé, ouvre ${i === 1 ? "demain" : JOURS[j].toLowerCase()} à ${fmt(pl[0].split("-")[0])}` };
+      if (pl.length) return { ouvert: false, texte: i === 1 ? T("fermeOuvreDemain", { h: fmt(pl[0].split("-")[0]) }) : T("fermeOuvreJour", { jour: JOURS[j].toLowerCase(), h: fmt(pl[0].split("-")[0]) }) };
     }
-    return { ouvert: false, texte: "Fermé" };
+    return { ouvert: false, texte: T("ferme") };
   }
   window.statutCentre = () => statut(new Date());
   const st = statut(maintenant);
@@ -82,7 +82,7 @@
   $("#accueil-tous").textContent = C.accueilTous;
 
   // Guide des soins : fiches groupées par catégorie + recherche
-  const normalise = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const normalise = window.normalise;
   if (C.guide) {
     const cats = [...new Set(C.guide.map((g) => g.categorie))];
     // Deux colonnes fixes : chaque thème est placé une fois pour toutes (équilibré par nombre de fiches),
@@ -93,10 +93,10 @@
         <details class="fiche" id="fiche-${g.id}" data-texte="${echappe(normalise([g.terme, ...g.mots, g.quoi].join(" ")))}">
           <summary>${echappe(g.terme)}</summary>
           <dl>
-            <dt>De quoi s'agit-il ?</dt><dd>${echappe(g.quoi)}</dd>
-            <dt>Comment ça se passe</dt><dd>${echappe(g.deroulement)}</dd>
-            <dt>Après le soin</dt><dd>${echappe(g.apres)}</dd>
-            <dt>Remboursement</dt><dd>${echappe(g.remboursement)}</dd>
+            <dt>${echappe(T("quoiT"))}</dt><dd>${echappe(g.quoi)}</dd>
+            <dt>${echappe(T("deroulementT"))}</dt><dd>${echappe(g.deroulement)}</dd>
+            <dt>${echappe(T("apresT"))}</dt><dd>${echappe(g.apres)}</dd>
+            <dt>${echappe(T("remboursementT"))}</dt><dd>${echappe(g.remboursement)}</dd>
           </dl>
         </details>`).join("")}
       </div>`;
@@ -128,7 +128,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
     L.marker([C.lat, C.lon]).addTo(map).bindPopup(`<strong>${echappe(C.nom)}</strong><br>${echappe(C.adresse)}`).openPopup();
   } else {
-    carte.innerHTML = `<div class="carte__secours"><p>La carte n'a pas pu se charger.<br><a class="lien" href="${itineraire}" target="_blank" rel="noopener">Voir l'adresse sur Google Maps</a></p></div>`;
+    carte.innerHTML = `<div class="carte__secours"><p>${echappe(T("carteErreur"))}<br><a class="lien" href="${itineraire}" target="_blank" rel="noopener">${echappe(T("carteLien"))}</a></p></div>`;
   }
 
   $("#mentions").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("mentions-dialog").showModal(); });

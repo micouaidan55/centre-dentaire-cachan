@@ -12,24 +12,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
 
   <header class="entete">
     <div class="entete__in">
-      <a class="logo" href="#haut" aria-label="Centre Dentaire Cachan, retour en haut">
+      <a class="logo" href="#haut" aria-label="Centre Dentaire Cachan, retour en haut" data-i18n-attr="aria-label:logoAria">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c-3-2.2-9-2.6-10 2.6-.8 4.2 1.2 7 2.2 11 .9 3.6 1.4 7.4 3.4 7.4 2.4 0 2-6.4 4.4-6.4s2 6.4 4.4 6.4c2 0 2.5-3.8 3.4-7.4 1-4 3-6.8 2.2-11C25 3.4 19 3.8 16 6z"/></svg>
         <span>Centre Dentaire<br>Cachan</span>
       </a>
-      <nav aria-label="Navigation principale">
+      <nav aria-label="Navigation principale" data-i18n-attr="aria-label:navAria">
         <ul class="menu" id="menu">
-          <li><a href="#soins">Soins</a></li>
-          <li><a href="#equipe">Équipe</a></li>
-          <li><a href="#guide">Guide des soins</a></li>
-          <li><a href="#tarifs">Tarifs</a></li>
-          <li><a href="#infos">Infos pratiques</a></li>
+          <li><a href="#soins" data-i18n="navSoins">Soins</a></li>
+          <li><a href="#equipe" data-i18n="navEquipe">Équipe</a></li>
+          <li><a href="#guide" data-i18n="navGuide">Guide des soins</a></li>
+          <li><a href="#tarifs" data-i18n="navTarifs">Tarifs</a></li>
+          <li><a href="#infos" data-i18n="navInfos">Infos pratiques</a></li>
         </ul>
       </nav>
-      <a class="btn btn--rdv js-doctolib" href="#" target="_blank" rel="noopener">Prendre rendez-vous</a>
+      <div class="langues" id="langues"></div>
+      <a class="btn btn--rdv js-doctolib" href="#" target="_blank" rel="noopener" data-i18n="rdv">Prendre rendez-vous</a>
     </div>
   </header>
 
@@ -38,30 +39,30 @@
     <section class="accueil" id="haut">
       <div class="accueil__texte">
         <p class="statut" id="statut" aria-live="polite"></p>
-        <h1>Des soins dentaires attentifs, pour toute la famille, au cœur de Cachan.</h1>
-        <p class="accueil__intro">Six chirurgiens-dentistes pour les soins courants, la parodontie, les enfants, les implants et l'alignement par gouttières. Consultations sur rendez-vous, tiers payant.</p>
+        <h1 data-i18n="h1">Des soins dentaires attentifs, pour toute la famille, au cœur de Cachan.</h1>
+        <p class="accueil__intro" data-i18n="intro">Six chirurgiens-dentistes pour les soins courants, la parodontie, les enfants, les implants et l'alignement par gouttières. Consultations sur rendez-vous, tiers payant.</p>
         <div class="accueil__actions">
-          <a class="btn btn--rdv btn--grand js-doctolib" href="#" target="_blank" rel="noopener">Prendre rendez-vous sur Doctolib</a>
-          <a class="btn btn--ligne js-tel" href="#">Appeler le centre</a>
+          <a class="btn btn--rdv btn--grand js-doctolib" href="#" target="_blank" rel="noopener" data-i18n="rdvDoctolib">Prendre rendez-vous sur Doctolib</a>
+          <a class="btn btn--ligne js-tel" href="#" data-i18n="appelerCentre">Appeler le centre</a>
         </div>
-        <p class="urgence-encart"><strong>Une urgence ?</strong> Appelez-nous ou passez au centre, même si le planning est complet : nous faisons toujours notre possible pour recevoir les personnes qui ont un vrai besoin urgent.</p>
+        <p class="urgence-encart" data-i18n-html="urgenceEncart"><strong>Une urgence ?</strong> Appelez-nous ou passez au centre, même si le planning est complet : nous faisons toujours notre possible pour recevoir les personnes qui ont un vrai besoin urgent.</p>
         <ul class="atouts">
-          <li><strong>Tiers payant</strong> sur la part Sécurité sociale</li>
-          <li><strong>Accès PMR</strong> et parking gratuit</li>
-          <li><strong>C2S (ex-CMU) et AME</strong> acceptées</li>
+          <li data-i18n-html="atout1"><strong>Tiers payant</strong> sur la part Sécurité sociale</li>
+          <li data-i18n-html="atout2"><strong>Accès PMR</strong> et parking gratuit</li>
+          <li data-i18n-html="atout3"><strong>C2S (ex-CMU) et AME</strong> acceptées</li>
         </ul>
       </div>
       <div class="accueil__photos">
-        <figure class="arche arche--grande"><img src="images/salle-de-soin.jpg" alt="Une salle de soin du centre, avec son fauteuil dentaire" onerror="this.remove()"></figure>
-        <figure class="arche arche--petite"><img src="images/accueil.jpg" alt="Le comptoir d'accueil du centre" onerror="this.remove()"></figure>
+        <figure class="arche arche--grande"><img src="images/salle-de-soin.jpg" alt="Une salle de soin du centre, avec son fauteuil dentaire" data-i18n-attr="alt:altSalle" onerror="this.remove()"></figure>
+        <figure class="arche arche--petite"><img src="images/accueil.jpg" alt="Le comptoir d'accueil du centre" data-i18n-attr="alt:altAccueil" onerror="this.remove()"></figure>
       </div>
     </section>
 
     <!-- Soins -->
     <section class="bloc" id="soins" aria-labelledby="t-soins">
       <div class="bloc__tete">
-        <h2 id="t-soins">Les soins proposés</h2>
-        <p>Touchez un soin pour savoir comment il se déroule.</p>
+        <h2 id="t-soins" data-i18n="soinsTitre">Les soins proposés</h2>
+        <p data-i18n="soinsSous">Touchez un soin pour savoir comment il se déroule.</p>
       </div>
       <div class="soins" id="liste-soins"></div>
     </section>
@@ -69,32 +70,32 @@
     <!-- Guide des soins -->
     <section class="bloc bloc--clair" id="guide" aria-labelledby="t-guide">
       <div class="bloc__tete">
-        <h2 id="t-guide">Comprendre les soins</h2>
-        <p>Qu'est-ce qu'une couronne, une pulpectomie, un implant ? Chaque fiche explique le soin, son déroulement, les suites et le remboursement. Elles ne remplacent pas l'avis de votre dentiste.</p>
+        <h2 id="t-guide" data-i18n="guideTitre">Comprendre les soins</h2>
+        <p data-i18n="guideSous">Qu'est-ce qu'une couronne, une pulpectomie, un implant ? Chaque fiche explique le soin, son déroulement, les suites et le remboursement. Elles ne remplacent pas l'avis de votre dentiste.</p>
       </div>
       <div class="guide__outils">
-        <label for="guide-recherche">Chercher un soin</label>
-        <input id="guide-recherche" type="search" placeholder="Ex. : couronne, dévitalisation, gouttières" autocomplete="off">
+        <label for="guide-recherche" data-i18n="guideChercher">Chercher un soin</label>
+        <input id="guide-recherche" type="search" placeholder="Ex. : couronne, dévitalisation, gouttières" data-i18n-attr="placeholder:guidePlaceholder" autocomplete="off">
       </div>
       <div class="guide" id="liste-guide"></div>
-      <p class="guide__vide" id="guide-vide" hidden>Aucune fiche ne correspond. Essayez un autre mot, ou posez la question à l'assistant.</p>
+      <p class="guide__vide" id="guide-vide" hidden data-i18n="guideVide">Aucune fiche ne correspond. Essayez un autre mot, ou posez la question à l'assistant.</p>
     </section>
 
     <!-- Le cabinet en images -->
     <section class="bloc bloc--photos" aria-labelledby="t-cabinet">
-      <h2 id="t-cabinet" class="visuel-cache">Le cabinet en images</h2>
+      <h2 id="t-cabinet" class="visuel-cache" data-i18n="cabinetTitre">Le cabinet en images</h2>
       <div class="bandeau-photos">
-        <figure><img src="images/salle-de-soin-2.jpg" alt="Salle de soin lumineuse avec fauteuil et radio" loading="lazy"><figcaption>Des salles de soin lumineuses et équipées</figcaption></figure>
-        <figure><img src="images/accueil.jpg" alt="Comptoir d'accueil" loading="lazy"><figcaption>L'accueil, au rez-de-chaussée</figcaption></figure>
-        <figure><img src="images/salle-de-soin-3.jpg" alt="Autre salle de soin du centre" loading="lazy"><figcaption>Radio dentaire sur place</figcaption></figure>
+        <figure><img src="images/salle-de-soin-2.jpg" alt="Salle de soin lumineuse avec fauteuil et radio" loading="lazy" data-i18n-attr="alt:photo1Alt"><figcaption data-i18n="photo1">Des salles de soin lumineuses et équipées</figcaption></figure>
+        <figure><img src="images/accueil.jpg" alt="Comptoir d'accueil" loading="lazy" data-i18n-attr="alt:photo2Alt"><figcaption data-i18n="photo2">L'accueil, au rez-de-chaussée</figcaption></figure>
+        <figure><img src="images/salle-de-soin-3.jpg" alt="Autre salle de soin du centre" loading="lazy" data-i18n-attr="alt:photo3Alt"><figcaption data-i18n="photo3">Radio dentaire sur place</figcaption></figure>
       </div>
     </section>
 
     <!-- Équipe -->
     <section class="bloc bloc--fonce" id="equipe" aria-labelledby="t-equipe">
       <div class="bloc__tete">
-        <h2 id="t-equipe">L'équipe</h2>
-        <p>Six chirurgiens-dentistes vous accueillent du lundi au vendredi.</p>
+        <h2 id="t-equipe" data-i18n="equipeTitre">L'équipe</h2>
+        <p data-i18n="equipeSous">Six chirurgiens-dentistes vous accueillent du lundi au vendredi.</p>
       </div>
       <ul class="equipe" id="liste-equipe"></ul>
     </section>
@@ -102,38 +103,38 @@
     <!-- Tarifs -->
     <section class="bloc" id="tarifs" aria-labelledby="t-tarifs">
       <div class="bloc__tete">
-        <h2 id="t-tarifs">Tarifs</h2>
-        <p>Le centre est conventionné. Les soins courants sont au tarif de la Sécurité sociale ; prothèses, implants et gouttières font l'objet d'un devis gratuit.</p>
+        <h2 id="t-tarifs" data-i18n="tarifsTitre">Tarifs</h2>
+        <p data-i18n="tarifsSous">Le centre est conventionné. Les soins courants sont au tarif de la Sécurité sociale ; prothèses, implants et gouttières font l'objet d'un devis gratuit.</p>
       </div>
       <div class="tarifs" id="liste-tarifs"></div>
-      <p class="note">Tarifs indicatifs. Le montant exact dépend de votre situation et vous est toujours annoncé avant le soin.</p>
+      <p class="note" data-i18n="tarifsNote">Tarifs indicatifs. Le montant exact dépend de votre situation et vous est toujours annoncé avant le soin.</p>
     </section>
 
     <!-- Infos pratiques -->
     <section class="bloc bloc--clair" id="infos" aria-labelledby="t-infos">
       <div class="bloc__tete">
-        <h2 id="t-infos">Infos pratiques</h2>
+        <h2 id="t-infos" data-i18n="infosTitre">Infos pratiques</h2>
       </div>
       <div class="infos">
         <div class="infos__col">
-          <h3>Adresse</h3>
+          <h3 data-i18n="adresseTitre">Adresse</h3>
           <p class="gros" id="adresse"></p>
-          <p><a class="lien js-itineraire" href="#" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p>
-          <figure class="facade"><img src="images/facade.jpg" alt="Façade du centre, avec l'enseigne Centre de santé dentaire Cachan" loading="lazy"><figcaption>Repérez l'enseigne « Centre de santé dentaire Cachan », à côté du supermarché.</figcaption></figure>
+          <p><a class="lien js-itineraire" href="#" target="_blank" rel="noopener" data-i18n="itineraire">Ouvrir l'itinéraire</a></p>
+          <figure class="facade"><img src="images/facade.jpg" alt="Façade du centre, avec l'enseigne Centre de santé dentaire Cachan" loading="lazy" data-i18n-attr="alt:facadeAlt"><figcaption data-i18n="facade">Repérez l'enseigne « Centre de santé dentaire Cachan », à côté du supermarché.</figcaption></figure>
 
-          <h3>Horaires</h3>
-          <table class="horaires" id="horaires"><caption class="visuel-cache">Horaires d'ouverture</caption><tbody></tbody></table>
+          <h3 data-i18n="horairesTitre">Horaires</h3>
+          <table class="horaires" id="horaires"><caption class="visuel-cache" data-i18n="horairesCaption">Horaires d'ouverture</caption><tbody></tbody></table>
 
-          <h3>Contact</h3>
+          <h3 data-i18n="contactTitre">Contact</h3>
           <p><a class="lien js-tel" href="#"></a><br><a class="lien js-mail" href="#"></a></p>
 
-          <h3>Paiement et remboursement</h3>
+          <h3 data-i18n="paiementTitre">Paiement et remboursement</h3>
           <p id="paiement"></p>
           <p class="encart" id="accueil-tous"></p>
         </div>
         <div class="infos__col">
-          <div class="carte" id="carte" role="region" aria-label="Carte du centre"></div>
-          <h3>Venir au centre</h3>
+          <div class="carte" id="carte" role="region" aria-label="Carte du centre" data-i18n-attr="aria-label:carteAria"></div>
+          <h3 data-i18n="venirTitre">Venir au centre</h3>
           <dl class="acces" id="acces"></dl>
         </div>
       </div>
@@ -142,8 +143,8 @@
     <!-- FAQ -->
     <section class="bloc" id="faq" aria-labelledby="t-faq">
       <div class="bloc__tete">
-        <h2 id="t-faq">Questions fréquentes</h2>
-        <p>Une autre question ? Posez-la à notre assistant, en bas à droite.</p>
+        <h2 id="t-faq" data-i18n="faqTitre">Questions fréquentes</h2>
+        <p data-i18n="faqSous">Une autre question ? Posez-la à notre assistant, en bas de l'écran.</p>
       </div>
       <div class="faq" id="liste-faq"></div>
     </section>
@@ -152,57 +153,64 @@
   <footer class="pied">
     <div class="pied__in">
       <p><strong>Centre Dentaire Cachan</strong><br><span id="pied-adresse"></span></p>
-      <p>Consultations sur rendez-vous, dimanche compris. Urgence en journée : appelez ou passez, même si c'est complet. Urgence le soir, le samedi ou un jour férié : composez le <a href="tel:15">15</a>.</p>
-      <p class="pied__petit">Site d'information. Il ne remplace pas une consultation. <a href="#" id="mentions">Mentions légales</a></p>
+      <p data-i18n-html="piedUrgence">Consultations sur rendez-vous, dimanche compris. Urgence en journée : appelez ou passez, même si c'est complet. Urgence le soir, le samedi ou un jour férié : composez le <a href="tel:15">15</a>.</p>
+      <p class="pied__petit"><span data-i18n="piedInfo">Site d'information. Il ne remplace pas une consultation.</span> <a href="#" id="mentions" data-i18n="mentionsLien">Mentions légales</a><br><span id="avert-trad" hidden></span></p>
     </div>
   </footer>
 
   <dialog class="mentions" id="mentions-dialog" aria-labelledby="t-mentions">
-    <h2 id="t-mentions">Mentions légales</h2>
-    <h3>Éditeur du site</h3>
-    <p>Centre Dentaire Cachan, 40 avenue du Maréchal de Lattre de Tassigny, 94230 Cachan.<br>SIRET : 848 486 551 00023.<br>Contact : <a href="mailto:centredentaire.cachan@gmail.com">centredentaire.cachan@gmail.com</a>.</p>
-    <h3>Praticiens</h3>
-    <p>Les chirurgiens-dentistes du centre sont inscrits au tableau de l'Ordre national des chirurgiens-dentistes. Leurs numéros RPPS sont consultables sur <a href="https://annuaire.sante.fr" target="_blank" rel="noopener">annuaire.sante.fr</a>.</p>
-    <h3>Hébergeur</h3>
-    <p>GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-    <h3>Données personnelles</h3>
-    <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée. Les questions posées à l'assistant restent dans votre navigateur et ne sont ni envoyées ni conservées. La prise de rendez-vous se fait sur Doctolib, qui a sa propre politique de confidentialité.</p>
-    <h3>Contenu</h3>
-    <p>Les informations de ce site sont données à titre indicatif et ne remplacent pas une consultation. Les tarifs exacts vous sont annoncés avant chaque soin.</p>
-    <form method="dialog"><button class="btn btn--rdv">Fermer</button></form>
+    <h2 id="t-mentions" data-i18n="mentionsTitre">Mentions légales</h2>
+    <h3 data-i18n="mentionsEditeurT">Éditeur du site</h3>
+    <p data-i18n-html="mentionsEditeur">Centre Dentaire Cachan, 40 avenue du Maréchal de Lattre de Tassigny, 94230 Cachan.<br>SIRET : 848 486 551 00023.<br>Contact : <a href="mailto:centredentaire.cachan@gmail.com">centredentaire.cachan@gmail.com</a>.</p>
+    <h3 data-i18n="mentionsPraticiensT">Praticiens</h3>
+    <p data-i18n-html="mentionsPraticiens">Les chirurgiens-dentistes du centre sont inscrits au tableau de l'Ordre national des chirurgiens-dentistes. Leurs numéros RPPS sont consultables sur <a href="https://annuaire.sante.fr" target="_blank" rel="noopener">annuaire.sante.fr</a>.</p>
+    <h3 data-i18n="mentionsHebergeurT">Hébergeur</h3>
+    <p data-i18n="mentionsHebergeur">GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <h3 data-i18n="mentionsDonneesT">Données personnelles</h3>
+    <p data-i18n="mentionsDonnees">Ce site ne dépose aucun cookie et ne collecte aucune donnée. Les questions posées à l'assistant restent dans votre navigateur et ne sont ni envoyées ni conservées. La prise de rendez-vous se fait sur Doctolib, qui a sa propre politique de confidentialité.</p>
+    <h3 data-i18n="mentionsContenuT">Contenu</h3>
+    <p data-i18n="mentionsContenu">Les informations de ce site sont données à titre indicatif et ne remplacent pas une consultation. Les tarifs exacts vous sont annoncés avant chaque soin.</p>
+    <form method="dialog"><button class="btn btn--rdv" data-i18n="fermer">Fermer</button></form>
   </dialog>
 
   <!-- Barre d'actions sur mobile -->
   <div class="barre-mobile">
-    <a class="js-tel" href="#">Appeler</a>
-    <a class="js-doctolib" href="#" target="_blank" rel="noopener">Rendez-vous</a>
+    <a class="js-tel" href="#" data-i18n="barreAppeler">Appeler</a>
+    <a class="js-doctolib" href="#" target="_blank" rel="noopener" data-i18n="barreRdv">Rendez-vous</a>
   </div>
 
   <!-- Chatbot -->
   <button class="bulle" id="bulle" aria-expanded="false" aria-controls="chat">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-    <span>Une question ?</span>
+    <span data-i18n="bulle">Une question ?</span>
   </button>
-  <section class="chat" id="chat" hidden aria-label="Assistant du centre">
+  <section class="chat" id="chat" hidden aria-label="Assistant du centre" data-i18n-attr="aria-label:chatAria">
     <header class="chat__tete">
       <div>
-        <strong>Assistant du centre</strong>
-        <span>Répond tout de suite, 24 h/24</span>
+        <strong data-i18n="chatTitre">Assistant du centre</strong>
+        <span data-i18n="chatSous">Répond tout de suite, 24 h/24</span>
       </div>
-      <button class="chat__fermer" id="chat-fermer" aria-label="Fermer l'assistant">×</button>
+      <button class="chat__fermer" id="chat-fermer" aria-label="Fermer l'assistant" data-i18n-attr="aria-label:chatFermer">×</button>
     </header>
     <div class="chat__fil" id="chat-fil" aria-live="polite"></div>
     <div class="chat__puces" id="chat-puces"></div>
     <form class="chat__saisie" id="chat-form">
-      <label class="visuel-cache" for="chat-champ">Votre question</label>
-      <input id="chat-champ" type="text" autocomplete="off" placeholder="Ex. : prenez-vous la carte Vitale ?">
-      <button type="submit">Envoyer</button>
+      <label class="visuel-cache" for="chat-champ" data-i18n="chatLabel">Votre question</label>
+      <input id="chat-champ" type="text" autocomplete="off" placeholder="Ex. : prenez-vous la carte Vitale ?" data-i18n-attr="placeholder:chatPlaceholder">
+      <button type="submit" data-i18n="chatEnvoyer">Envoyer</button>
     </form>
   </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="donnees.js"></script>
   <script src="guide-soins.js"></script>
+  <script src="lang/fr.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="lang/es.js"></script>
+  <script src="lang/pt.js"></script>
+  <script src="lang/uk.js"></script>
+  <script src="lang/ar.js"></script>
+  <script src="i18n.js"></script>
   <script src="site.js"></script>
   <script src="chatbot.js"></script>
 </body>
