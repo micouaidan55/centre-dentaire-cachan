@@ -12,7 +12,6 @@ La page et le chatbot se mettent à jour tout seuls.
 - lemedecin.fr : consultation 23 €, détartrage 28 € à 43 €.
 
 ## À faire valider par le centre avant la mise en ligne
-- [ ] Téléphone 01 70 97 83 72 (trouvé sur un annuaire, absent de Doctolib)
 - [ ] Tarifs (la consultation à 23 € a pu être revalorisée)
 - [ ] Rôle de chaque praticien (repris de la présentation Doctolib)
 - [ ] Accord du centre et des praticiens pour publier leurs noms et photos

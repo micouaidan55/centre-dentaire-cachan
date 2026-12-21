@@ -7,7 +7,7 @@
 const CENTRE = {
   nom: "Centre Dentaire Cachan",
   adresse: "40 avenue du Maréchal de Lattre de Tassigny, 94230 Cachan",
-  telephone: "01 70 97 83 72", // À VÉRIFIER : trouvé sur un annuaire, absent de Doctolib
+  telephone: "01 70 97 83 72", // confirmé le 21/12/2026
   email: "centredentaire.cachan@gmail.com",
   doctolib: "https://www.doctolib.fr/centre-dentaire/cachan/centre-dentaire-cachan",
   lat: 48.786243,
