@@ -12,7 +12,7 @@ La page et le chatbot se mettent à jour tout seuls.
 - lemedecin.fr : consultation 23 €, détartrage 28 € à 43 €.
 
 ## À faire valider par le centre avant la mise en ligne
-- [ ] Tarifs (la consultation à 23 € a pu être revalorisée)
+- [ ] Tarifs : valeurs provisoires, à remplacer entièrement par la grille du centre
 - [ ] Rôle de chaque praticien (repris de la présentation Doctolib)
 - [ ] Accord du centre et des praticiens pour publier leurs noms et photos
 - [ ] Mentions légales (éditeur, RPPS, Ordre, hébergeur)
