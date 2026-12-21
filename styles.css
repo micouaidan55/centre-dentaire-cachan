@@ -271,8 +271,10 @@ img { display: block; max-width: 100%; }
 .guide__outils label { font-weight: 700; }
 .guide__outils input { font: inherit; padding: .75rem 1rem; border: 1.5px solid var(--sauge-fonce); border-radius: 999px; background: #fff; }
 .guide__outils input:focus { outline: 3px solid var(--tournesol-fonce); outline-offset: 2px; }
-.guide { columns: 2 340px; column-gap: 3rem; }
-.guide__groupe { break-inside: avoid; margin-bottom: 2rem; }
+.guide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+.guide__col { min-width: 0; }
+.guide__groupe { margin-bottom: 2rem; }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
 .guide__groupe h3 { font-size: 1.15rem; padding-bottom: .6rem; border-bottom: 2px solid var(--encre); }
 .fiche { border-bottom: 1px solid var(--ligne); background: transparent; }
 .fiche summary { cursor: pointer; padding: .85rem 0; font-weight: 700; font-size: 1.05rem; }

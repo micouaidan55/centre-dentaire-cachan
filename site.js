@@ -85,7 +85,9 @@
   const normalise = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   if (C.guide) {
     const cats = [...new Set(C.guide.map((g) => g.categorie))];
-    $("#liste-guide").innerHTML = cats.map((c) => `
+    // Deux colonnes fixes : chaque thème est placé une fois pour toutes (équilibré par nombre de fiches),
+    // pour qu'ouvrir ou fermer une fiche ne fasse jamais changer un thème de colonne.
+    const groupeHtml = (c) => `
       <div class="guide__groupe"><h3>${echappe(c)}</h3>
         ${C.guide.filter((g) => g.categorie === c).map((g) => `
         <details class="fiche" id="fiche-${g.id}" data-texte="${echappe(normalise([g.terme, ...g.mots, g.quoi].join(" ")))}">
@@ -97,7 +99,10 @@
             <dt>Remboursement</dt><dd>${echappe(g.remboursement)}</dd>
           </dl>
         </details>`).join("")}
-      </div>`).join("");
+      </div>`;
+    const cols = [[], []], poids = [0, 0];
+    cats.forEach((c) => { const n = C.guide.filter((g) => g.categorie === c).length + 1; const i = poids[0] <= poids[1] ? 0 : 1; cols[i].push(c); poids[i] += n; });
+    $("#liste-guide").innerHTML = cols.map((col) => `<div class="guide__col">${col.map(groupeHtml).join("")}</div>`).join("");
     $("#guide-recherche").addEventListener("input", (e) => {
       const q = normalise(e.target.value.trim());
       let total = 0;
