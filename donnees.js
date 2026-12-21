@@ -1,0 +1,88 @@
+/*
+  Toutes les informations du centre sont ici.
+  Modifiez ce fichier : la page ET le chatbot se mettent à jour tout seuls.
+  Sources (relevées le 21/12/2026) : fiche Doctolib du centre, acceslibre.beta.gouv.fr, lemedecin.fr.
+  Les valeurs marquées « À VÉRIFIER » n'ont pas été confirmées par le centre.
+*/
+const CENTRE = {
+  nom: "Centre Dentaire Cachan",
+  adresse: "40 avenue du Maréchal de Lattre de Tassigny, 94230 Cachan",
+  telephone: "01 70 97 83 72", // À VÉRIFIER : trouvé sur un annuaire, absent de Doctolib
+  email: "centredentaire.cachan@gmail.com",
+  doctolib: "https://www.doctolib.fr/centre-dentaire/cachan/centre-dentaire-cachan",
+  lat: 48.786243,
+  lon: 2.332715,
+
+  // 0 = dimanche … 6 = samedi. Plages au format "HH:MM-HH:MM".
+  horaires: {
+    1: ["09:00-19:30"],
+    2: ["09:00-19:30"],
+    3: ["09:00-19:30"],
+    4: ["09:00-19:30"],
+    5: ["09:00-19:30"],
+    6: [],
+    0: []
+  },
+  // Consultations sans rendez-vous (urgences, douleurs)
+  sansRdv: "du lundi au vendredi, de 9 h à 13 h et de 14 h à 19 h",
+  arriverAvant: "Merci de vous présenter 20 minutes avant l'heure de votre rendez-vous.",
+
+  acces: [
+    { titre: "RER B", texte: "Gare de Bagneux, puis quelques minutes à pied." },
+    { titre: "Bus", texte: "Ligne 184, arrêt Carrefour des Poulets." },
+    { titre: "Voiture", texte: "Parking gratuit. Parking public au 9 allée Ronsard, 94230 Cachan." },
+    { titre: "Accessibilité", texte: "Rez-de-chaussée, entrée de plain-pied d'au moins 80 cm, toilettes adaptées, places de parking réservées." }
+  ],
+
+  paiement: "Centre conventionné. Tiers payant sur la part Sécurité sociale et carte Vitale acceptée. Paiement par carte bancaire, chèque ou espèces.",
+
+  // Équipe relevée sur Doctolib. Les photos sont à déposer dans images/ (sinon, les initiales s'affichent).
+  equipe: [
+    { nom: "Dr David Aidan", role: "Chirurgien-dentiste", detail: "Implantologie, réhabilitation orale sur implants, greffe osseuse et dents de sagesse.", photo: "images/equipe-aidan.jpg" },
+    { nom: "Dr Carlos Fernandez Morell", role: "Chirurgien-dentiste", detail: "Parodontologie : soins des gencives, assainissement et surfaçage.", photo: "images/equipe-fernandez.jpg" },
+    { nom: "Dr Nouchine Madjlessi", role: "Chirurgien-dentiste", detail: "Soins dentaires, couronnes esthétiques et prothèses 100 % Santé.", photo: "images/equipe-madjlessi.jpg" },
+    { nom: "Dr Aaron Dran", role: "Chirurgien-dentiste", detail: "Soins dentaires, couronnes esthétiques et prothèses 100 % Santé.", photo: "images/equipe-dran.jpg" },
+    { nom: "Dr Kelly Berrebi", role: "Chirurgien-dentiste", detail: "Soins dentaires et urgences des enfants.", photo: "images/equipe-berrebi.jpg" },
+    { nom: "Dr Anaelle Jami", role: "Chirurgien-dentiste", detail: "Soins dentaires courants.", photo: "images/equipe-jami.jpg" }
+  ],
+
+  soins: [
+    { id: "controle", nom: "Contrôle et détartrage", resume: "Le point annuel pour garder des dents et des gencives saines.", detail: "Examen des dents et des gencives, radio si besoin, détartrage et polissage. Une fois par an au minimum, deux fois si vous fumez ou portez des gouttières.", mots: ["controle", "contrôle", "detartrage", "détartrage", "bilan", "nettoyage", "tartre", "visite"] },
+    { id: "caries", nom: "Soins des caries et dévitalisations", resume: "Soigner tôt, sous anesthésie locale, avec des matériaux de la couleur de la dent.", detail: "Nettoyage de la carie et obturation en composite blanc. Pour une carie profonde, un traitement de racine (dévitalisation) peut être nécessaire.", mots: ["carie", "caries", "plombage", "obturation", "devitalisation", "dévitalisation", "racine", "nerf"] },
+    { id: "urgences", nom: "Urgences dentaires", resume: "Douleur, dent cassée, gonflement : venez sans rendez-vous en semaine.", detail: "Le centre reçoit sans rendez-vous du lundi au vendredi, de 9 h à 13 h et de 14 h à 19 h. Le soir, le week-end et les jours fériés, composez le 15 pour joindre le dentiste de garde.", mots: ["urgence", "urgent", "douleur", "cassée", "cassé", "abces", "abcès", "gonflement", "saigne", "sans rendez-vous", "sans rdv"] },
+    { id: "enfants", nom: "Soins des enfants", resume: "Soins et urgences des enfants, avec le Dr Berrebi.", detail: "Soins des dents de lait et des dents définitives, et prise en charge des urgences des enfants. Le programme M'T dents de l'Assurance maladie offre un examen gratuit à 3, 6, 9, 12, 15, 18, 21 et 24 ans.", mots: ["enfant", "enfants", "bébé", "fils", "fille", "dents de lait", "mt dents", "m't dents", "pédiatrique"] },
+    { id: "alignement", nom: "Alignement par gouttières transparentes", resume: "Redresser les dents avec des gouttières Invisalign ou Smilers.", detail: "Les chirurgiens-dentistes du centre proposent l'alignement des dents par gouttières transparentes (Invisalign, Smilers), après un bilan. Il n'y a pas d'orthodontiste au centre : pas de bagues ni d'appareils pour enfants. Un devis est remis avant de commencer.", mots: ["alignement", "aligner", "gouttiere", "gouttière", "gouttieres", "invisalign", "smilers", "dents de travers", "orthodontie", "orthodontiste", "appareil", "bagues", "redresser"] },
+    { id: "implants", nom: "Implants et chirurgie", resume: "Remplacer une dent manquante de façon fixe, extraire les dents de sagesse.", detail: "Pose d'implants et réhabilitation orale implantaire, greffe osseuse, extraction des dents de sagesse, avec le Dr Aidan. Un devis détaillé vous est remis avant tout traitement.", mots: ["implant", "implants", "dent manquante", "remplacer", "greffe", "sagesse", "extraction", "arracher", "chirurgie"] },
+    { id: "protheses", nom: "Couronnes et prothèses", resume: "Couronnes esthétiques, bridges et dentiers, dont des solutions sans reste à charge.", detail: "Nous proposons les prothèses du panier 100 % Santé (reste à charge zéro), entièrement remboursées avec une mutuelle responsable, ainsi que des couronnes esthétiques sur devis.", mots: ["couronne", "prothese", "prothèse", "bridge", "dentier", "100%", "100 % santé", "100 sante", "rac 0", "reste a charge"] },
+    { id: "gencives", nom: "Soins des gencives", resume: "Gencives qui saignent ou se rétractent : la parodontologie.", detail: "Bilan des gencives, assainissement parodontal et surfaçage radiculaire avec le Dr Fernandez Morell. Ces soins stoppent l'inflammation et protègent les dents.", mots: ["gencive", "gencives", "parodontologie", "parodontite", "gingivite", "surfacage", "surfaçage", "dechaussement", "déchaussement"] }
+  ],
+
+  // Tarifs : seuls la consultation et le détartrage sont chiffrés publiquement (lemedecin.fr). À FAIRE VALIDER par le centre.
+  tarifs: [
+    { groupe: "Soins courants (tarifs Sécurité sociale)", lignes: [
+      ["Consultation", "23 €", "Remboursée"],
+      ["Détartrage", "de 28 € à 43 €", "Remboursé"],
+      ["Soins des caries, dévitalisations", "tarif conventionné", "Remboursés"],
+      ["Radios dentaires", "tarif conventionné", "Remboursées"]
+    ]},
+    { groupe: "Prothèses", lignes: [
+      ["Couronnes et bridges 100 % Santé", "sur devis", "Sans reste à charge"],
+      ["Couronnes esthétiques", "sur devis", "Partiellement"]
+    ]},
+    { groupe: "Sur devis gratuit", lignes: [
+      ["Implants et greffe osseuse", "sur devis", "Non remboursé"],
+      ["Gouttières Invisalign ou Smilers", "sur devis", "Non remboursé"],
+      ["Soins des gencives (surfaçage)", "sur devis", "Partiellement"]
+    ]}
+  ],
+
+  // Questions fréquentes : servent à la page ET au chatbot
+  faq: [
+    { q: "Comment prendre rendez-vous ?", r: "Sur Doctolib, ou par e-mail à centredentaire.cachan@gmail.com. Pour une urgence, venez sans rendez-vous en semaine, de 9 h à 13 h et de 14 h à 19 h.", mots: ["rendez-vous", "rdv", "rendez vous", "prendre", "reserver", "réserver", "doctolib", "dispo", "disponibilité"] },
+    { q: "Peut-on venir sans rendez-vous ?", r: "Oui, du lundi au vendredi, de 9 h à 13 h et de 14 h à 19 h. L'attente dépend du nombre de patients.", mots: ["sans rendez-vous", "sans rdv", "sans rendez vous", "directement", "passer"] },
+    { q: "Quand faut-il arriver ?", r: "Merci de vous présenter 20 minutes avant l'heure de votre rendez-vous.", mots: ["arriver", "en avance", "minutes avant", "retard"] },
+    { q: "Pratiquez-vous le tiers payant ?", r: "Oui, sur la part Sécurité sociale. Apportez votre carte Vitale et votre attestation de mutuelle. Le centre accepte la carte bancaire, les chèques et les espèces.", mots: ["tiers payant", "avance", "avancer", "vitale", "mutuelle", "remboursement", "rembourse", "remboursé", "payer", "paiement", "cb", "cheque", "chèque", "especes", "espèces"] },
+    { q: "Acceptez-vous les nouveaux patients ?", r: "Oui, le centre accepte les nouveaux patients, adultes et enfants.", mots: ["nouveau", "nouveaux", "nouveau patient", "premiere", "première", "accepte", "acceptez"] },
+    { q: "Les devis sont-ils gratuits ?", r: "Oui. Les prothèses, implants et gouttières font l'objet d'un devis écrit, à transmettre à votre mutuelle.", mots: ["devis", "gratuit", "estimation"] }
+  ]
+};
