@@ -104,9 +104,15 @@ CENTRE.guide = [
     apres: "Mordez sur une compresse, posez du froid sur la joue, mangez tiède et mou, ne crachez pas et évitez le tabac. Un gonflement de deux ou trois jours est normal. Appelez si la douleur augmente après trois jours.",
     remboursement: "Pris en charge par l'Assurance maladie et la mutuelle." },
 
-  // Gencives
-  { id: "surfacage", categorie: "Gencives", terme: "Parodontite et surfaçage",
-    mots: ["parodontite", "parodontologie", "surfacage", "surfaçage", "gencive", "gencives", "dechaussement", "déchaussement", "gingivite", "saignement"],
+  // Parodontie
+  { id: "bilan-paro", categorie: "Parodontie (gencives)", terme: "Bilan parodontal et maintenance",
+    mots: ["bilan parodontal", "parodontie", "maintenance", "charting", "sondage", "poches"],
+    quoi: "Le bilan parodontal mesure l'état des gencives et de l'os autour de chaque dent, pour dépister une gingivite ou une parodontite et choisir le bon traitement.",
+    deroulement: "Le dentiste mesure doucement la profondeur entre la gencive et la dent avec une petite sonde, et complète souvent par des radios. Environ 30 à 45 minutes.",
+    apres: "Après un traitement, des séances de maintenance (contrôle et nettoyage) tous les trois à six mois évitent la rechute.",
+    remboursement: "Pris en charge en partie selon votre situation ; un devis est remis avant les soins." },
+  { id: "surfacage", categorie: "Parodontie (gencives)", terme: "Parodontite et surfaçage",
+    mots: ["parodontite", "parodontie", "parodontologie", "surfacage", "surfaçage", "gencive", "gencives", "dechaussement", "déchaussement", "gingivite", "saignement"],
     quoi: "La parodontite est une infection des tissus qui tiennent la dent (gencive et os). Les signes : gencives qui saignent, qui se rétractent, dents qui bougent. Le surfaçage nettoie en profondeur les racines, sous la gencive.",
     deroulement: "Sous anesthésie locale, par zones de la bouche, en une à quatre séances.",
     apres: "Sensibilité possible quelques jours. Un brossage soigneux et des contrôles réguliers évitent la rechute.",

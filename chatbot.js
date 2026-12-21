@@ -27,7 +27,7 @@
   // Chaque intention : des mots-clés et une réponse (HTML). L'ordre compte : la première trouvée gagne.
   const intentions = [
     { mots: ["urgence", "urgent", "tres mal", "trop mal", "douleur", "abces", "gonfle", "gonflement", "joue", "cassee", "casse", "tombee", "fievre", "choc"],
-      rep: () => `<p><strong>Pour une urgence dentaire, venez sans rendez-vous</strong> ${echappe(C.sansRdv)}.</p>
+      rep: () => `<p><strong>Une urgence ? Appelez-nous ou passez au centre, même si le planning est complet.</strong> Nous faisons toujours notre possible pour recevoir les personnes qui ont un vrai besoin urgent.</p>
         <p>${window.statutCentre ? echappe(window.statutCentre().texte) + "." : ""}</p>
         <p>${echappe(C.dimanche)} Le soir, le samedi ou un jour férié, ou si vous avez de la fièvre avec un gonflement important, composez le <a href="tel:15">15</a>.</p>${btnTel}` },
     { mots: ["bonjour", "salut", "bonsoir", "hello", "coucou"],
@@ -40,7 +40,7 @@
           const pl = C.horaires[j] || [];
           return `${JOURS[j][0].toUpperCase() + JOURS[j].slice(1)} : ${pl.length ? pl.map(fmt).join(", ") : ((C.horairesNote && C.horairesNote[j]) || "fermé").toLowerCase()}`;
         }).join("<br>");
-        return `<p><strong>${echappe(window.statutCentre().texte)}.</strong></p><p>${lignes}</p><p>Consultations sans rendez-vous ${echappe(C.sansRdv)}. ${echappe(C.dimanche)}</p>`;
+        return `<p><strong>${echappe(window.statutCentre().texte)}.</strong></p><p>${lignes}</p><p>Toutes les consultations se font sur rendez-vous. ${echappe(C.dimanche)} ${echappe(C.urgence)}</p>`;
       } },
     { mots: ["adresse", "ou etes", "ou se trouve", "situe", "trouver", "venir", "acces", "acceder", "rer", "bus", "metro", "parking", "garer", "voiture", "itineraire", "plan", "carte", "fauteuil", "handicap", "pmr"],
       rep: () => `<p>Le centre est au <strong>${echappe(C.adresse)}</strong>.</p>
@@ -116,7 +116,7 @@
     setTimeout(() => { ecrit.classList.remove("msg--ecrit"); ecrit.innerHTML = repondre(texte); fil.scrollTop = fil.scrollHeight; }, 450);
   }
 
-  const suggestions = ["Êtes-vous ouverts ?", "J'ai une urgence", "Sans rendez-vous ?", "Prix d'un détartrage", "Gouttières Invisalign", "C'est quoi une couronne ?", "Acceptez-vous la CMU et l'AME ?", "Comment venir ?", "Prendre rendez-vous"];
+  const suggestions = ["Êtes-vous ouverts ?", "J'ai une urgence", "Soins des gencives", "Prix d'un détartrage", "Gouttières Invisalign", "C'est quoi une couronne ?", "Acceptez-vous la CMU et l'AME ?", "Comment venir ?", "Prendre rendez-vous"];
   puces.innerHTML = suggestions.map((s) => `<button type="button">${s}</button>`).join("");
   puces.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") demande(e.target.textContent); });
 

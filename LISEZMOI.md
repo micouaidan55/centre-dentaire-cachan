@@ -8,7 +8,7 @@ Tout est dans **`donnees.js`** : adresse, téléphone, lien Doctolib, horaires, 
 La page et le chatbot se mettent à jour tout seuls.
 
 ## Sources des informations (relevées le 21/12/2026)
-- Fiche Doctolib du centre : adresse, horaires, sans rendez-vous, équipe de 6, spécialités, paiement, accès.
+- Fiche Doctolib du centre : adresse, horaires, équipe de 6, spécialités, paiement, accès.
 - acceslibre.beta.gouv.fr : coordonnées GPS, entrée de plain-pied, toilettes adaptées.
 - lemedecin.fr : consultation 23 €, détartrage 28 € à 43 €.
 
